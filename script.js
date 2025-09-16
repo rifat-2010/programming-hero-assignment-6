@@ -22,20 +22,22 @@ const showCetagory = (Cetagory) => {
   leftContainer.innerHTML = "";
   Cetagory.forEach((cat) => {
     leftContainer.innerHTML += `
-         <li><button id='${cat.id}' class=" hover:bg-[#15803D] bg-green-200 w-full p-3 rounded">${cat.category_name}</button></li>
+         <li><button id='${cat.id}' class="button hover:bg-[#15803D] bg-green-200 w-full p-3 rounded">${cat.category_name}</button></li>
         `;
   });
 
   // main section information of leftside section js code
   leftContainer.addEventListener("click", (e) => {
-    const allbutton = document.querySelectorAll("button");
+    const allbutton = document.querySelectorAll(".button");
     allbutton.forEach((button) => {
       button.classList.remove("bg-[#15803D]");
+      button.classList.add('bg-green-200');
     });
 
     if (e.target.localName === "button") {
       showLoading();
-      // console.log(e.target.id);
+      console.log(e.target);
+            e.target.classList.remove("bg-green-200");
       e.target.classList.add("bg-[#15803D]");
       loadMainContentCategory(e.target.id);
     }
